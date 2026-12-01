@@ -1,0 +1,54 @@
+{
+  "version": 2,
+  "skills": {
+    "architect-review": {
+      "source": "sickn33/agentic-awesome-skills",
+      "commit": "6b8b6fac61cf132dc01a8577e3f8bf97e7067bd5",
+      "sourceType": "github",
+      "skillPath": "skills/architect-review/SKILL.md",
+      "computedHash": "602cadfb6bf088857d0955a0a6973d7017e605b2dd88f27d5eb8c3bf53705502"
+    },
+    "grill-me": {
+      "source": "mattpocock/skills",
+      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "sourceType": "github",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9"
+    },
+    "impeccable": {
+      "source": "pbakaus/impeccable",
+      "commit": "d0a9235405a0e7878f6dc674679806d580fd5d8e",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "computedHash": "234be67eac266e5641ca94c04a1e13a8bc8d811ae6913db63a899cac5fc7fd41"
+    },
+    "improve-codebase-architecture": {
+      "source": "mattpocock/skills",
+      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "sourceType": "github",
+      "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
+      "computedHash": "f0820b18426a7d9a6c823a890988ba0ac70bf0fd596d30d7ef07c88558728c23"
+    },
+    "senior-architect": {
+      "source": "sickn33/agentic-awesome-skills",
+      "commit": "6b8b6fac61cf132dc01a8577e3f8bf97e7067bd5",
+      "sourceType": "github",
+      "skillPath": "skills/senior-architect/SKILL.md",
+      "computedHash": "7bf4b9bb57aace49e1097daf7cc4d1497acbf999f8ccf628ecf87244100073f3"
+    },
+    "vercel-react-best-practices": {
+      "source": "vercel-labs/agent-skills",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "sourceType": "github",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299"
+    },
+    "web-design-guidelines": {
+      "source": "vercel-labs/agent-skills",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "sourceType": "github",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71"
+    }
+  }
+}

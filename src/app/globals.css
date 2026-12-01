@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  /* Royal Devotional Luxury Palette */
+  --color-cream: #faf5ee;
+  --color-cream-soft: #f3eadb;
+  --color-sandstone: #e6d7c1;
+  --color-maroon: #5e1322;
+  --color-maroon-deep: #430c17;
+  --color-maroon-muted: #762031;
+  --color-gold: #c89b4b;
+  --color-gold-bright: #e0bb73;
+  --color-gold-dark: #9b732d;
+  --color-ink: #241410;
+  --color-ink-muted: #5c453e;
+  --color-champagne: #efe2ce;
+  --color-forest: #1c4a2e;
+
+  --font-sans: var(--font-anek), "Anek Devanagari", system-ui, sans-serif;
+  --font-display: var(--font-instrument), "Instrument Serif", Georgia, serif;
+  --font-marathi: var(--font-tiro), "Tiro Devanagari Marathi", serif;
+  --font-marathi-bold: var(--font-rozha), "Rozha One", serif;
+
+  --ease-editorial: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-maroon);
+    color: var(--color-champagne);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+/* Custom subtle themed scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #f2e8d9;
+}
+::-webkit-scrollbar-thumb {
+  background: #8a5e32;
+  border-radius: 999px;
+  border: 2px solid #f2e8d9;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5e1322;
+}
+
+/* Marquee seamless track */
+@keyframes balumama-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-track {
+  animation: balumama-marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Text balancing & tabular numbers */
+.text-balance-heading {
+  text-wrap: balance;
+}
+
+.text-pretty-body {
+  text-wrap: pretty;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural outline on photography */
+.editorial-image-outline {
+  outline: 1px solid rgba(0, 0, 0, 0.08);
+  outline-offset: -1px;
+}
+
+.editorial-image-outline-dark {
+  outline: 1px solid rgba(255, 255, 255, 0.12);
+  outline-offset: -1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-track {
+    animation: none;
+  }
+}

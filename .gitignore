@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Next.js build artifacts (Vercel builds automatically via next build)
+.next/
+out/
+tsconfig.tsbuildinfo
+
+# Local agent/skill tooling
+.agents/
+.impeccable/
+
+# System
+.DS_Store
+*.log
