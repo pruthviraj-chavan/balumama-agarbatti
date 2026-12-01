@@ -5,7 +5,7 @@ import { WholesaleInquirySection } from "@/components/WholesaleInquirySection";
 export const metadata: Metadata = {
   title: "All Fragrances & Wholesale Catalog",
   description:
-    "Explore all 11 authentic Balumama Agarbatti fragrances: Mogra, Chandan, Gulab, Kevda, Sugandhi, Promvedi boxes & Natural Loban, Gulab, Mogra, Chandan, Kasturi pouches.",
+    "Explore all 15 authentic Balumama Agarbatti varieties: Mogra, Chandan, Gulab, Kevda, Sugandhi, Promvedi, Lavender & Champa boxes, Natural pouches, New 100g Silver Pack (₹80 MRP) & Wholesale Ladi Strips.",
   alternates: {
     canonical: "/products/",
   },

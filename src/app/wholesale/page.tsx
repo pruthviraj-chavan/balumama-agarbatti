@@ -50,7 +50,7 @@ export default function WholesalePage() {
                 href="/products/"
                 className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-champagne/40 px-6 py-3 text-sm font-semibold text-cream hover:bg-maroon"
               >
-                <span>View All 11 Products</span>
+                <span>View All {PRODUCTS.length} Products</span>
               </Link>
             </div>
           </div>

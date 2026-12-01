@@ -10,20 +10,45 @@ import { useQuoteDrawer } from "@/components/QuoteDrawerProvider";
 
 const POUCH_PRODUCTS = PRODUCTS.filter((p) => p.category === "natural-pouch");
 
+const POUCH_VIEWS = [
+  {
+    id: "studio",
+    label: "Studio Edition",
+    caption: "5 Aroma-Lock Foil Pouches • Wholesale Stock Ready",
+    src: "/images/banner-pouch-collection.webp",
+    alt: "Balumama Agarbatti Natural Foil Pouch Collection — Loban, Gulab, Mogra, Chandan, Kasturi",
+  },
+  {
+    id: "real-tabletop",
+    label: "Real 5-Pouch Photo",
+    caption: "Authentic Tabletop Pouches — Loban, Gulab, Mogra, Chandan & Kasturi",
+    src: "/images/real-zipper-tabletop.webp",
+    alt: "Real factory photo of 5 Balumama Agarbatti laminated zipper pouches on stone surface",
+  },
+  {
+    id: "real-stock",
+    label: "Wholesale Stock Grid",
+    caption: "Ready Wholesale Stock at Gajargaon, Ajara (10-Pouch Factory Photo)",
+    src: "/images/real-zipper-stock-grid.webp",
+    alt: "Real wholesale factory stock display of Balumama Agarbatti pouches in all 5 core fragrances",
+  },
+] as const;
+
 export function PouchExplorerSection() {
   const { mode } = useLanguage();
   const { addItem } = useQuoteDrawer();
   const [selectedSlug, setSelectedSlug] = useState<string>(POUCH_PRODUCTS[0].slug);
-  const [showRealFactoryPhoto, setShowRealFactoryPhoto] = useState(false);
+  const [viewIdx, setViewIdx] = useState(0);
 
   const active =
     POUCH_PRODUCTS.find((p) => p.slug === selectedSlug) ?? POUCH_PRODUCTS[0];
+  const activeView = POUCH_VIEWS[viewIdx];
 
   return (
     <section className="bg-cream-soft py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Panoramic Studio Visual / Real Stock Toggle */}
+          {/* Left Panoramic Studio Visual / Real Stock Switcher */}
           <div className="lg:col-span-7">
             <div className="overflow-hidden rounded-3xl bg-cream p-2.5 shadow-[0_18px_46px_rgba(36,20,16,0.09)]">
               <div
@@ -31,40 +56,36 @@ export function PouchExplorerSection() {
                 className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-sandstone/40 editorial-image-outline"
               >
                 <Image
-                  src={
-                    showRealFactoryPhoto
-                      ? "/images/real-pouches-pack.webp"
-                      : "/images/banner-pouch-collection.webp"
-                  }
-                  alt={
-                    showRealFactoryPhoto
-                      ? "Original Balumama Agarbatti retail foil pouches in Loban, Gulab, Mogra, Chandan & Kasturi"
-                      : "Balumama Agarbatti Natural Foil Pouch Collection — Loban, Gulab, Mogra, Chandan, Kasturi"
-                  }
+                  key={activeView.src}
+                  src={activeView.src}
+                  alt={activeView.alt}
                   width={1600}
-                  height={893}
+                  height={1000}
                   className="h-full w-full object-cover transition-transform duration-700"
                 />
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3 px-3 py-3">
                 <p className="text-xs font-medium text-ink-muted">
-                  {showRealFactoryPhoto
-                    ? "Authentic Factory Zipper Pouches (गजरगाव, आजरा स्टॉक)"
-                    : "5 Aroma-Lock Foil Pouches • Wholesale Stock Ready"}
+                  {activeView.caption}
                 </p>
-                <button
-                  type="button"
-                  onClick={() => setShowRealFactoryPhoto((v) => !v)}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-maroon/25 bg-cream-soft px-3.5 py-1.5 text-xs font-semibold text-maroon transition-colors hover:bg-maroon hover:text-cream active:scale-[0.96]"
-                >
-                  <Eye className="h-3.5 w-3.5" />
-                  <span>
-                    {showRealFactoryPhoto
-                      ? "View Studio Edition"
-                      : "See Real Factory Pouches"}
-                  </span>
-                </button>
+                <div className="flex flex-wrap gap-1.5">
+                  {POUCH_VIEWS.map((view, idx) => (
+                    <button
+                      key={view.id}
+                      type="button"
+                      onClick={() => setViewIdx(idx)}
+                      className={`inline-flex min-h-[34px] items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold transition-colors active:scale-[0.96] ${
+                        idx === viewIdx
+                          ? "bg-maroon text-cream"
+                          : "border border-maroon/25 bg-cream-soft text-maroon hover:bg-maroon/10"
+                      }`}
+                    >
+                      <Eye className="h-3 w-3" />
+                      <span>{view.label}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

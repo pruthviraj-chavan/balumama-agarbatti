@@ -24,6 +24,7 @@ import { FAQS } from "@/data/faq";
 import { AmbientIncenseCanvas } from "@/components/AmbientIncenseCanvas";
 import { ProductCard } from "@/components/ProductCard";
 import { PouchExplorerSection } from "@/components/PouchExplorerSection";
+import { NewPackingShowcaseSection } from "@/components/NewPackingShowcaseSection";
 import { InstagramReelsSection } from "@/components/InstagramReelsSection";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { WholesaleInquirySection } from "@/components/WholesaleInquirySection";
@@ -34,11 +35,15 @@ const MARQUEE_SCENTS = [
   "मोगरा • Mogra",
   "चंदन • Chandan",
   "गुलाब • Gulab",
+  "लॅव्हेन्डर • Lavender",
+  "चंपा • Champa",
   "केवडा • Kevda",
   "सुगंधी • Sugandhi",
   "प्रोम्वेदी • Promvedi",
   "नेचरल लोबान • Natural Loban",
   "कस्तुरी • Kasturi",
+  "१०० ग्रॅम सिल्व्हर पॅक • MRP ₹80",
+  "होलसेल लडी पॅक • Hanging Strips",
   "होलसेलमध्ये उपलब्ध • Gajargaon, Ajara",
 ];
 
@@ -194,8 +199,8 @@ export function HomeExperience() {
               >
                 <span>
                   {mode === "mr"
-                    ? "सर्व सुगंध पहा"
-                    : "Explore All 11 Fragrances"}
+                    ? "सर्व १५ प्रकार पहा"
+                    : "Explore All 15 Fragrances"}
                 </span>
                 <ArrowRight className="h-4 w-4" />
               </a>
@@ -312,14 +317,18 @@ export function HomeExperience() {
           {/* Quick Category Pills matching Nirmalaya strip */}
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             {[
-              { label: "All 11 Varieties (सर्व ११ सुगंध)", val: "all" as const },
+              { label: "All 15 Varieties (सर्व १५ प्रकार)", val: "all" as const },
               {
-                label: "Signature Boxes (६ बॉक्स पॅक)",
+                label: "Signature Boxes (८ बॉक्स पॅक)",
                 val: "signature-box" as const,
               },
               {
                 label: "Natural Pouches (५ झिपर पाऊच)",
                 val: "natural-pouch" as const,
+              },
+              {
+                label: "New 100g & Ladi (२ नवीन पॅक)",
+                val: "value-pack" as const,
               },
             ].map((chip) => (
               <button
@@ -364,9 +373,10 @@ export function HomeExperience() {
             >
               {(
                 [
-                  { id: "all", label: "All (11)" },
-                  { id: "signature-box", label: "Signature Boxes (6)" },
+                  { id: "all", label: "All (15)" },
+                  { id: "signature-box", label: "Signature Boxes (8)" },
                   { id: "natural-pouch", label: "Natural Pouches (5)" },
+                  { id: "value-pack", label: "100g & Ladi Packs (2)" },
                 ] as const
               ).map((tab) => {
                 const selected = activeCategory === tab.id;
@@ -407,8 +417,8 @@ export function HomeExperience() {
                 <div>
                   <div className="relative aspect-[3/4] overflow-hidden rounded-xl editorial-image-outline-dark">
                     <Image
-                      src="/images/banner-pouch-collection.webp"
-                      alt="Complete 11-Fragrance Wholesale Master Assortment Pack"
+                      src="/images/banner-silver-value-packs.webp"
+                      alt="Complete 15-Variety Wholesale Master Assortment Pack"
                       width={600}
                       height={800}
                       className="h-full w-full object-cover"
@@ -418,13 +428,13 @@ export function HomeExperience() {
                     </span>
                   </div>
                   <p className="mt-4 font-marathi text-base font-medium text-gold-bright">
-                    सर्व ११ सुगंधांचा होलसेल नमुना पॅक
+                    सर्व १५ प्रकारांचा होलसेल नमुना पॅक
                   </p>
                   <h3 className="font-display text-2xl leading-tight text-cream">
                     Complete Dealer Trial Carton
                   </h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-champagne/85">
-                    Mix Boxes & Pouches in one starter wholesale shipment directly from Gajargaon, Ajara.
+                    Mix Boxes, Pouches, 100g Silver Packs & Ladi Strips in one starter wholesale shipment directly from Gajargaon, Ajara.
                   </p>
                 </div>
 
@@ -501,6 +511,9 @@ export function HomeExperience() {
 
       {/* 6. INTERACTIVE 5-POUCH COLLECTION SHOWCASE */}
       <PouchExplorerSection />
+
+      {/* 6B. NEW 100G SILVER PACKING (₹80 MRP) & RETAIL HANGING LADI STRIPS */}
+      <NewPackingShowcaseSection />
 
       {/* 7. SCROLL-DRIVEN 4-STAGE CRAFT JOURNEY */}
       <section className="bg-cream py-20 sm:py-24">

@@ -13,3 +13,5 @@ tsconfig.tsbuildinfo
 # System
 .DS_Store
 *.log
+.vercel
+.env*

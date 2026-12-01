@@ -87,19 +87,24 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          {/* Natural Pouches */}
+          {/* Natural Pouches & New Packing */}
           <div className="lg:col-span-2">
             <h3 className="font-marathi text-lg font-medium text-gold-bright">
-              पाऊच • Pouches
+              पाऊच व व्हॅल्यू पॅक • Packs
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-champagne/85">
-              {PRODUCTS.filter((p) => p.category === "natural-pouch").map((p) => (
+              {PRODUCTS.filter(
+                (p) =>
+                  p.category === "natural-pouch" || p.category === "value-pack"
+              ).map((p) => (
                 <li key={p.slug}>
                   <Link
                     href={`/products/${p.slug}/`}
                     className="inline-flex items-baseline gap-1.5 transition-colors hover:text-gold-bright"
                   >
-                    <span className="font-marathi">{p.nameMr.replace(" पाऊच", "")}</span>
+                    <span className="font-marathi">
+                      {p.nameMr.replace(" पाऊच", "")}
+                    </span>
                   </Link>
                 </li>
               ))}

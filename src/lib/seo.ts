@@ -112,10 +112,13 @@ export function buildProductJsonLd(product: AgarbattiProduct) {
         sku: product.sku,
         image: `${siteUrl}${product.image}`,
         description: `${product.descriptionEn} ${product.descriptionMr}`,
-        category:
-          product.category === "signature-box"
-            ? "Incense Sticks Boxes"
-            : "Natural Incense Pouches",
+        category: (
+          {
+            "signature-box": "Incense Sticks Boxes",
+            "natural-pouch": "Natural Incense Pouches",
+            "value-pack": "Value Packs & Retail Ladi Strips",
+          } as const
+        )[product.category],
         brand: {
           "@type": "Brand",
           name: BRAND.nameEn,
